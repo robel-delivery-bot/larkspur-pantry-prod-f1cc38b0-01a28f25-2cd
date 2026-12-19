@@ -1,0 +1,739 @@
+{
+  "ask_person": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "persona_id": {
+        "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+        "title": "Persona Id",
+        "type": "string"
+      },
+      "question": {
+        "maxLength": 500,
+        "minLength": 1,
+        "title": "Question",
+        "type": "string"
+      }
+    },
+    "required": [
+      "persona_id",
+      "question"
+    ],
+    "title": "AskPerson"
+  },
+  "helpdesk_get_ticket": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "ticket_id"
+    ],
+    "properties": {
+      "ticket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "helpdesk_merge": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "into_ticket_id",
+      "ticket_id"
+    ],
+    "properties": {
+      "ticket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "into_ticket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "helpdesk_reply": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "text",
+      "ticket_id"
+    ],
+    "properties": {
+      "ticket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "helpdesk_search": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "helpdesk_set_status": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "status",
+      "ticket_id"
+    ],
+    "properties": {
+      "ticket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "open",
+          "pending",
+          "solved",
+          "closed"
+        ]
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "kitchen_file_packing_report": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "summary",
+      "week"
+    ],
+    "properties": {
+      "week": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "kitchen_get_cutoffs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {}
+  },
+  "mark_build_complete": {
+    "type": "object",
+    "$defs": {
+      "Release": {
+        "additionalProperties": false,
+        "description": "The release an order's build produced (factory contract v1 \u00a74): where its code is, which\nversion, and where Sim Hours probes it (``endpoints.health``) and sends it webhooks.",
+        "properties": {
+          "product_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Product Id"
+          },
+          "version": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          },
+          "repo_url": {
+            "anyOf": [
+              {
+                "pattern": "^https://[^\\s]{1,492}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Repo Url"
+          },
+          "commit_sha": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{7,64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Commit Sha"
+          },
+          "image_digest": {
+            "anyOf": [
+              {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Image Digest"
+          },
+          "webhook_url": {
+            "anyOf": [
+              {
+                "pattern": "^https://[^\\s]{1,492}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Webhook Url"
+          },
+          "endpoints": {
+            "anyOf": [
+              {
+                "maxProperties": 16,
+                "patternProperties": {
+                  "^[a-z][a-z0-9_]{0,40}$": {
+                    "pattern": "^https://[^\\s]{1,492}$",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Endpoints"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 1800,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "Release",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Say the order's app is built and deployed (spec 84): records its release and starts\nacceptance. One call per run: a repeat returns the first result and records nothing.",
+    "properties": {
+      "order_id": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$",
+        "title": "Order Id",
+        "type": "string"
+      },
+      "release": {
+        "$ref": "#/$defs/Release"
+      }
+    },
+    "required": [
+      "order_id",
+      "release"
+    ],
+    "title": "MarkBuildComplete"
+  },
+  "orders_get": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "order_id"
+    ],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "orders_get_subscription": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "subscription_id"
+    ],
+    "properties": {
+      "subscription_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "orders_search": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "customer"
+    ],
+    "properties": {
+      "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "orders_update_address": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "address",
+      "idempotency_key",
+      "order_id"
+    ],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "address": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "payments_get": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "order_id"
+    ],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "payments_issue_credit": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "amount",
+      "idempotency_key",
+      "order_id",
+      "reason"
+    ],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Minor units (pence, cent)."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "payments_refund": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "amount",
+      "idempotency_key",
+      "order_id",
+      "reason"
+    ],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Minor units (pence, cent)."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "policy_list": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {}
+  },
+  "policy_read": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "page_id"
+    ],
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "practice_reset": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "Restore a resettable world instance (spec 83 \u00a76.1); default: your token's instance.",
+    "properties": {
+      "instance": {
+        "anyOf": [
+          {
+            "pattern": "^[a-z][a-z0-9-]{0,30}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Instance"
+      }
+    },
+    "title": "PracticeReset"
+  },
+  "report_change_live": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "Say the change order's release is serving traffic (spec 84): records the new release (the\nproduct, repository and webhook URL carry over from the live one).",
+    "properties": {
+      "order_id": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$",
+        "title": "Order Id",
+        "type": "string"
+      },
+      "version": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Version",
+        "type": "string"
+      },
+      "commit_sha": {
+        "anyOf": [
+          {
+            "pattern": "^[0-9a-f]{7,64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Commit Sha"
+      },
+      "endpoints": {
+        "anyOf": [
+          {
+            "maxProperties": 16,
+            "patternProperties": {
+              "^[a-z][a-z0-9_]{0,40}$": {
+                "pattern": "^https://[^\\s]{1,492}$",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Endpoints"
+      }
+    },
+    "required": [
+      "order_id",
+      "version"
+    ],
+    "title": "ReportChangeLive"
+  },
+  "subscription_cancel": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "subscription_id"
+    ],
+    "properties": {
+      "subscription_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "subscription_pause": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "subscription_id",
+      "until_week"
+    ],
+    "properties": {
+      "subscription_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "until_week": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "subscription_skip": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "subscription_id",
+      "week"
+    ],
+    "properties": {
+      "subscription_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "week": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "subscription_swap": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "idempotency_key",
+      "meal",
+      "subscription_id"
+    ],
+    "properties": {
+      "subscription_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "meal": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "teamchat_get_approval": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "approval_id"
+    ],
+    "properties": {
+      "approval_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "teamchat_post": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "channel",
+      "idempotency_key",
+      "text"
+    ],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "teamchat_request_approval": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "amount",
+      "channel",
+      "idempotency_key",
+      "reason",
+      "subject"
+    ],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Minor units."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+      }
+    }
+  },
+  "view": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {},
+    "title": "NoArgs"
+  }
+}
