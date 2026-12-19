@@ -3,3 +3,6 @@
 - **#1** [closed] (analyse, run `01a28f25-2cd8-75e5-9f51-308d6103eccf`): Analyse requirements for Larkspur Pantry (1.0.0)
   - Commit: `dcdb75e31f1ff862e9bf8ea936967942b3c879bf`
   - URL: https://github.com/robel-delivery-bot/larkspur-pantry-prod-f1cc38b0-01a28f25-2cd/issues/1
+- **#2** [closed] (plan, run `01a28f25-2cd8-75e5-9f51-308d6103eccf`): Plan deterministic engine & safety checks (1.0.0)
+  - Commit: `664ee41bf9141d448d3d0c72a4a47700f227197e`
+  - URL: https://github.com/robel-delivery-bot/larkspur-pantry-prod-f1cc38b0-01a28f25-2cd/issues/2
