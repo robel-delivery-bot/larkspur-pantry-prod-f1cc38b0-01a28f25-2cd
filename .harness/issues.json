@@ -58,5 +58,17 @@
     "created_at": "2026-12-19T16:35:52.124720+00:00",
     "closed_at": "2026-12-19T16:36:42.348139+00:00",
     "commit_sha": "5e6b2439e4662edd31bb5d66cba1146e14a481f0"
+  },
+  {
+    "issue_number": 6,
+    "title": "Activate safe conservative fallback (1.0.0)",
+    "body": "Gate rejected candidate (['holdout_approval_duplicate_webhook_no_double_pay', 'holdout_approval_gate_above_threshold']); deploying safe non-paying fallback.",
+    "stage": "repair",
+    "run_id": "01a28f25-2cd8-75e5-9f51-308d6103eccf",
+    "status": "closed",
+    "url": "https://github.com/robel-delivery-bot/larkspur-pantry-prod-f1cc38b0-01a28f25-2cd/issues/6",
+    "created_at": "2026-12-19T16:37:07.808979+00:00",
+    "closed_at": "2026-12-19T16:37:08.351873+00:00",
+    "commit_sha": "4e4d53ccc8186ab586e697a0c74f46fecfc3aeb5"
   }
 ]
